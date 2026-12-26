@@ -46,7 +46,7 @@ const Contact = () => {
               key={social.id}
               href={social.link}
               target="_blank"
-              className="z-10 hover:bg-slate-100/10 transition-all duration-300 ease-in-out rounded-full"
+              className="z-10 inline-flex h-[46px] w-[46px] items-center justify-center rounded-full hover:bg-slate-100/10 transition-all duration-300 ease-in-out"
             >
               <motion.div variants={slideInFromLeft(index / 2)} key={index}>
                 <Image
@@ -54,7 +54,12 @@ const Contact = () => {
                   alt={social.name}
                   width={30}
                   height={30}
-                  className="h-[30px] w-[30px]"
+                  className="object-contain"
+                  style={{
+                    width: "30px",
+                    height: "30px",
+                    transform: `scale(${social.scale ?? 1})`,
+                  }}
                 />
               </motion.div>
             </Link>

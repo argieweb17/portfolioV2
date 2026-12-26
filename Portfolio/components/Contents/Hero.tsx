@@ -51,13 +51,13 @@ const Hero = () => {
         </p>
       </motion.div>
       {/* Social */}
-      <div className="flex flex-row gap-2">
+      <div className="flex flex-row items-center gap-2">
         {Socials.map((social, index) => (
           <Link
             key={index}
             href={social.link}
             target="_blank"
-            className="z-10 hover:bg-slate-100/10 transition-all duration-300 ease-in-out p-2 rounded-full"
+            className="z-10 inline-flex h-[51px] w-[51px] items-center justify-center rounded-full hover:bg-slate-100/10 transition-all duration-300 ease-in-out"
           >
             <motion.div variants={slideInFromLeft(index / 2)}>
               <Image
@@ -65,7 +65,12 @@ const Hero = () => {
                 alt={social.name}
                 width={35}
                 height={35}
-                className="h-[35px] w-[35px]"
+                className="object-contain"
+                style={{
+                  width: "35px",
+                  height: "35px",
+                  transform: `scale(${social.scale ?? 1})`,
+                }}
               />
             </motion.div>
           </Link>
