@@ -13,9 +13,22 @@ import { LuBlocks } from "react-icons/lu";
 import { IoDocumentTextSharp } from "react-icons/io5";
 import { motion } from "framer-motion";
 import { slideInFromLeft, slideInFromRight } from "@/utils";
+import { LuPencilRuler } from "react-icons/lu";
 
 const About = () => {
-  const visibleProjects = Project.filter((project) => Boolean(project.img));
+  const visibleProjects = Project.filter(
+    (project) => project.category !== "graphic" && Boolean(project.img)
+  );
+  const designSkillNames = new Set([
+    "Figma",
+    "Adobe Illustrator",
+    "Canva",
+    "Adobe Photoshop",
+    "Adobe Lightroom",
+  ]);
+  const designTools = Skill_data.filter((skill) =>
+    designSkillNames.has(skill.skill_name)
+  );
 
   return (
     <section id="about" className="lg:mx-20">
@@ -77,7 +90,7 @@ const About = () => {
         </motion.figure>
       </div>
 
-      <div className="flex flex-col md:flex-row md:gap-20 gap-5 my-10 items-center justify-center">
+      <div className="flex flex-col md:flex-row md:flex-wrap md:gap-20 gap-5 my-10 items-center justify-center">
         <CardAbout
           title="Total Project"
           total={visibleProjects.length}
@@ -100,6 +113,14 @@ const About = () => {
           description="Continuous learning and growth"
           icons={LuBlocks}
           delay={1.5}
+          linkHref="portfolio"
+        />
+        <CardAbout
+          title="Design"
+          total={designTools.length}
+          description="Creative UI/UX crafted"
+          icons={LuPencilRuler}
+          delay={2}
           linkHref="portfolio"
         />
       </div>

@@ -152,6 +152,34 @@ export const Skill_data = [
     Image:"/Skill/shadcn.png",
     width:80,
     height:80
+  },
+  {
+    id: 23,
+    skill_name: "Adobe Illustrator",
+    Image: "/Skill/adobe-illustrator.svg",
+    width: 80,
+    height: 80,
+  },
+  {
+    id: 24,
+    skill_name: "Canva",
+    Image: "/Skill/canva.svg",
+    width: 80,
+    height: 80,
+  },
+  {
+    id: 25,
+    skill_name: "Adobe Photoshop",
+    Image: "/Skill/adobe-photoshop.svg",
+    width: 80,
+    height: 80,
+  },
+  {
+    id: 26,
+    skill_name: "Adobe Lightroom",
+    Image: "/Skill/adobe-lightroom.svg",
+    width: 80,
+    height: 80,
   }
 ];
 
