@@ -36,7 +36,7 @@ const About = () => {
             <h1 className="text-center">Argie Pair Pagbunocan</h1>
           </div>
           <p className="text-gray-400 my-5 max-w-[600px] text-justify mx-10 text-md md:text-xl">
-            Tech enthusiast who enjoys turning ideas into real projects. I work mostly with Symfony, Next.js, Laravel and TypeScript to build responsive and user-friendly applications.
+            Tech enthusiast who enjoys turning ideas into real projects. I work mostly with Symfony, Next.js, Laravel, React and TypeScript to build responsive and user-friendly applications.
             Outside of coding, I mentor fellow learners and actively contribute to tech communities. Let&apos;s connect and build something meaningful together!
           </p>
           <div className="flex flex-row gap-5 justify-center">
