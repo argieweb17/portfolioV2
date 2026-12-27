@@ -13,11 +13,17 @@ import { LuBlocks } from "react-icons/lu";
 import { IoDocumentTextSharp } from "react-icons/io5";
 import { motion } from "framer-motion";
 import { slideInFromLeft, slideInFromRight } from "@/utils";
-import { LuPencilRuler } from "react-icons/lu";
+import { LuGraduationCap, LuPencilRuler } from "react-icons/lu";
 
 const About = () => {
   const visibleProjects = Project.filter(
-    (project) => project.category !== "graphic" && Boolean(project.img)
+    (project) =>
+      project.category !== "graphic" &&
+      project.category !== "academic" &&
+      Boolean(project.img)
+  );
+  const academicItems = Project.filter(
+    (project) => project.category === "academic" && Boolean(project.img)
   );
   const designSkillNames = new Set([
     "Figma",
@@ -121,6 +127,14 @@ const About = () => {
           description="Creative UI/UX crafted"
           icons={LuPencilRuler}
           delay={2}
+          linkHref="portfolio"
+        />
+        <CardAbout
+          title="Academic"
+          total={academicItems.length}
+          description="Education background completed"
+          icons={LuGraduationCap}
+          delay={2.5}
           linkHref="portfolio"
         />
       </div>

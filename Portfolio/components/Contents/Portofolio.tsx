@@ -9,16 +9,22 @@ import CardStack from "../utils/card-stack";
 import { Project } from "@/data/Project";
 import { Skill_data } from "@/data/Skills";
 import { Button } from "../ui/button";
-import { Images, LucideBlocks } from "lucide-react";
+import { GraduationCap, Images, LucideBlocks } from "lucide-react";
 import { Certificates } from "@/data/Certificates";
 import { LuPencilRuler } from "react-icons/lu";
 
 const Portofolio = () => {
   const visibleProjectItems = Project.filter(
-    (project) => project.category !== "graphic" && Boolean(project.img)
+    (project) =>
+      project.category !== "graphic" &&
+      project.category !== "academic" &&
+      Boolean(project.img)
   );
   const visibleGraphicItems = Project.filter(
     (project) => project.category === "graphic" && Boolean(project.img)
+  );
+  const visibleAcademicItems = Project.filter(
+    (project) => project.category === "academic" && Boolean(project.img)
   );
   const designSkillNames = new Set([
     "Figma",
@@ -34,6 +40,7 @@ const Portofolio = () => {
   // State to control the number of items displayed
   const [visibleProjects, setVisibleProjects] = useState(6);
   const [visibleGraphics, setVisibleGraphics] = useState(6);
+  const [visibleAcademics, setVisibleAcademics] = useState(6);
   const [visibleCertificates, setVisibleCertificates] = useState(6);
   const [visibleStack, setVisibleStack] = useState(14);
 
@@ -42,6 +49,8 @@ const Portofolio = () => {
     setVisibleProjects((prev) => (prev === 6 ? visibleProjectItems.length : 6));
   const toggleVisibleGraphics = () =>
     setVisibleGraphics((prev) => (prev === 6 ? visibleGraphicItems.length : 6));
+  const toggleVisibleAcademics = () =>
+    setVisibleAcademics((prev) => (prev === 6 ? visibleAcademicItems.length : 6));
   const toggleVisibleCertificates = () =>
     setVisibleCertificates((prev) => (prev === 6 ? Certificates.length : 6));
   const toggleVisibleStack = () =>
@@ -88,6 +97,12 @@ const Portofolio = () => {
             <div className="flex flex-col items-center md:p-3 py-5">
               <LuPencilRuler size={32} />
               <h1>Design</h1>
+            </div>
+          </TabsTrigger>
+          <TabsTrigger value="Academic">
+            <div className="flex flex-col items-center md:p-3 py-5">
+              <GraduationCap size={32} />
+              <h1>Academic</h1>
             </div>
           </TabsTrigger>
         </TabsList>
@@ -196,6 +211,33 @@ const Portofolio = () => {
               />
             ))}
           </div>
+        </TabsContent>
+        {/* Academic */}
+        <TabsContent value="Academic">
+          <div className="grid md:grid-cols-3 grid-cols-1 gap-5 mx-10">
+            {visibleAcademicItems
+              .slice(0, visibleAcademics)
+              .map((academic, index) => (
+                <CardProject
+                  key={academic.id}
+                  id={academic.id}
+                  Img={academic.img}
+                  Title={academic.name}
+                  Description={academic.description}
+                  ProjectLink={academic.link}
+                  delay={visibleAcademics > 6 ? index / 30 : index / 10}
+                />
+              ))}
+          </div>
+          {visibleAcademicItems.length > 6 && (
+            <Button
+              variant={"outline"}
+              className="mx-10 mt-5 z-20"
+              onClick={toggleVisibleAcademics}
+            >
+              {visibleAcademics === 6 ? "See More" : "See Less"}
+            </Button>
+          )}
         </TabsContent>
       </Tabs>
     </section>
