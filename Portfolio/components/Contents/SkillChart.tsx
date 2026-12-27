@@ -1,13 +1,6 @@
 import Header from "../utils/Header";
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useTransform,
-} from "framer-motion";
+import { motion } from "framer-motion";
 import { slideInFromLeft } from "@/utils";
-import { useEffect, useRef } from "react";
 
 const skillChartData = [
   { name: "Next.js", value: 99 },
@@ -23,24 +16,33 @@ const skillChartData = [
   { name: "Prisma", value: 96 },
 ];
 
-const AnimatedPercent = ({ value, start }: { value: number; start: boolean }) => {
-  const count = useMotionValue(0);
-  const rounded = useTransform(count, (latest) => Math.round(latest));
+const chartColors = [
+  "#38bdf8",
+  "#0ea5e9",
+  "#0284c7",
+  "#0369a1",
+  "#22d3ee",
+  "#2dd4bf",
+  "#3b82f6",
+  "#2563eb",
+  "#14b8a6",
+  "#60a5fa",
+  "#06b6d4",
+];
 
-  useEffect(() => {
-    if (!start) return;
-    const controls = animate(count, value, { duration: 2.2, ease: "easeOut" });
-    return () => controls.stop();
-  }, [count, start, value]);
-
-  return <motion.span>{rounded}</motion.span>;
+const getConicGradient = () => {
+  const total = skillChartData.reduce((sum, item) => sum + item.value, 0);
+  let current = 0;
+  const stops = skillChartData.map((item, index) => {
+    const start = (current / total) * 100;
+    current += item.value;
+    const end = (current / total) * 100;
+    return `${chartColors[index]} ${start}% ${end}%`;
+  });
+  return `conic-gradient(${stops.join(", ")})`;
 };
 
 const SkillChart = () => {
-  const maxValue = 100;
-  const chartRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(chartRef, { once: true, amount: 0.3 });
-
   return (
     <section id="skill-chart" className="z-20">
       <Header
@@ -48,13 +50,30 @@ const SkillChart = () => {
         description="A quick view of my strongest development frameworks and tools."
       />
 
-      <div className="relative mx-5 md:mx-20 mt-5 rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/90 to-slate-800/90 p-6 md:p-8 shadow-2xl backdrop-blur-lg">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-cyan-500/10 to-sky-500/10 opacity-60 pointer-events-none rounded-2xl"></div>
-        <div className="relative z-10">
-          <div
-            ref={chartRef}
-            className="flex items-end gap-2 md:gap-3 h-[340px] border-l border-b border-slate-500/50 pl-4 pb-3"
+      <div className="mx-5 md:mx-20 mt-5 p-6 md:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-8 items-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85, rotate: -10 }}
+            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.8, ease: "easeOut" }}
+            className="flex items-center justify-center"
           >
+            <div className="relative h-[320px] w-[320px] md:h-[430px] md:w-[430px]">
+              <div
+                className="h-full w-full rounded-full shadow-[0_0_30px_rgba(56,189,248,0.25)]"
+                style={{ background: getConicGradient() }}
+              ></div>
+              <div className="absolute inset-[23%] rounded-full bg-slate-900/95 border border-cyan-500/20 flex flex-col items-center justify-center text-center px-4">
+                <h3 className="text-white font-bold text-xl md:text-2xl">
+                  Tech Stack
+                </h3>
+                <p className="text-cyan-300 text-sm md:text-base">Proficiency Mix</p>
+              </div>
+            </div>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {skillChartData.map((skill, index) => (
               <motion.div
                 key={skill.name}
@@ -62,45 +81,20 @@ const SkillChart = () => {
                 whileInView={"visible"}
                 viewport={{ once: true }}
                 variants={slideInFromLeft(index / 10)}
-                className="flex-1 h-full flex flex-col justify-end items-center gap-2"
+                className="rounded-xl border border-white/10 bg-slate-900/60 p-3 flex items-center justify-between"
               >
-                <span className="text-cyan-300 text-xs md:text-sm font-semibold">
-                  <AnimatedPercent value={skill.value} start={isInView} />%
-                </span>
-                <motion.div
-                  initial={{ height: 0 }}
-                  animate={{
-                    height: isInView ? `${(skill.value / maxValue) * 100}%` : "0%",
-                  }}
-                  transition={{
-                    duration: 1.8,
-                    ease: "easeOut",
-                    delay: index * 0.1,
-                  }}
-                  className="w-full max-w-[64px] rounded-t-md bg-gradient-to-b from-blue-500 to-sky-400 shadow-lg"
-                  style={{ height: `${(skill.value / maxValue) * 100}%` }}
-                ></motion.div>
-                <h2 className="text-white font-semibold text-[11px] md:text-sm text-center">
-                  {skill.name}
-                </h2>
+                <div className="flex items-center gap-2">
+                  <span
+                    className="h-3 w-3 rounded-sm"
+                    style={{ backgroundColor: chartColors[index] }}
+                  ></span>
+                  <h2 className="text-white font-semibold text-xs md:text-sm">
+                    {skill.name}
+                  </h2>
+                </div>
+                <span className="text-cyan-300 font-semibold text-sm">{skill.value}%</span>
               </motion.div>
             ))}
-            <div className="absolute inset-0 pointer-events-none">
-              {[20, 40, 60, 80, 100].map((line) => (
-                <div
-                  key={line}
-                  className="absolute left-4 right-0 border-t border-slate-500/20"
-                  style={{ bottom: `${(line / maxValue) * 100}%` }}
-                ></div>
-              ))}
-            </div>
-            <div className="absolute left-0 top-0 h-full -translate-x-5 text-[10px] md:text-xs text-slate-300">
-              <div className="flex h-full flex-col justify-between py-1">
-                {[100, 80, 60, 40, 20, 0].map((value) => (
-                  <span key={value}>{value}%</span>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </div>
